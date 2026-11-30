@@ -4,7 +4,7 @@
    ========================================================== */
 "use strict";
 
-const API_URL = "http://127.0.0.1:8000/predict";
+const API_URL = "https://mindscore-0mm6.onrender.com/";
 const GAUGE_CIRCUMFERENCE = 2 * Math.PI * 86; // matches r="86" in index.html
 const GAUGE_MAX = 100; // display scale for the ring only
 
