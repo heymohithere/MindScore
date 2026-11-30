@@ -4,7 +4,7 @@
    ========================================================== */
 "use strict";
 
-const API_URL = "https://mindscore-0mm6.onrender.com/";
+const API_URL = "https://mindscore-0mm6.onrender.com";
 const GAUGE_CIRCUMFERENCE = 2 * Math.PI * 86; // matches r="86" in index.html
 const GAUGE_MAX = 100; // display scale for the ring only
 
@@ -148,7 +148,7 @@ async function handleSubmit(event) {
   resultSection.hidden = true;
 
   try {
-    const response = await fetch(API_URL, {
+    const response = await fetch(`${API_URL}/predict`, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify(buildPayload())
