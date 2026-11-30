@@ -6,7 +6,7 @@
 
 const API_URL = "https://mindscore-0mm6.onrender.com";
 const GAUGE_CIRCUMFERENCE = 2 * Math.PI * 86; // matches r="86" in index.html
-const GAUGE_MAX = 10; // display scale for the ring only
+const GAUGE_MAX = 100; // display scale for the ring only
 
 /* Countries offered in the search list. "USA" and "UK" match the
    names the backend uses for its top countries. Any other value is
