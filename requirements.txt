@@ -7,4 +7,3 @@ numpy
 matplotlib
 seaborn
 
-"https://mindscore-0mm6.onrender.com"
