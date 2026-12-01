@@ -222,9 +222,11 @@
             <circle class="gauge-track" cx="100" cy="100" r="86" />
             <circle class="gauge-fill" id="gaugeFill" cx="100" cy="100" r="86" />
           </svg>
-          <div class="gauge-value"><span id="scoreValue">0.00</span></div>
+          <div class="gauge-value"><span id="scoreValue">0.00</span><small>out of 10</small></div>
         </div>
-        <p class="result-note">This score is the output of the machine learning model, based on the details you entered. It is not a medical diagnosis. The ring is drawn on a 0–100 scale for display only.</p>
+        <p class="verdict" id="verdict" data-level="2"></p>
+        <ul class="scale" id="scaleLegend" aria-label="Score interpretation scale"></ul>
+        <p class="result-note">This score is the output of the machine learning model, based on the details you entered, on a scale of 0 to 10. It is not a medical diagnosis.</p>
         <div class="actions center">
           <button type="button" class="btn" id="predictAgainBtn">Predict again</button>
           <button type="button" class="btn btn-ghost" id="resetBtn">Reset form</button>

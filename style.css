@@ -127,8 +127,7 @@ h2 { font-size: clamp(1.6rem, 3.4vw, 2.2rem); margin-bottom: 10px; }
 .grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px 24px; }
 .field label { display: block; margin-bottom: 8px; font-size: 0.9rem; font-weight: 500; color: var(--muted); }
 .control { position: relative; display: flex; align-items: center; }
-.control > i,
-.control > svg { position: absolute; left: 16px; color: var(--muted); pointer-events: none; transition: color 0.25s; }
+.control > i { position: absolute; left: 14px; color: var(--muted); pointer-events: none; transition: color 0.25s; }
 .control input, .control select {
   width: 100%; padding: 13px 14px 13px 44px; border-radius: 14px;
   background: rgba(7, 11, 31, 0.55); border: 1px solid var(--glass-border);
@@ -145,8 +144,7 @@ h2 { font-size: clamp(1.6rem, 3.4vw, 2.2rem); margin-bottom: 10px; }
 .control input::placeholder { color: #66718e; }
 .control input:hover, .control select:hover { border-color: rgba(255, 255, 255, 0.28); }
 .control input:focus, .control select:focus { outline: none; border-color: var(--cyan); box-shadow: 0 0 0 4px rgba(34, 211, 238, 0.18); background: rgba(7, 11, 31, 0.8); }
-.control:focus-within > i,
-.control:focus-within > svg { color: var(--cyan); }
+.control:focus-within > i { color: var(--cyan); }
 .field.invalid .control input, .field.invalid .control select { border-color: var(--danger); box-shadow: 0 0 0 4px rgba(251, 113, 133, 0.15); }
 .msg { display: block; min-height: 20px; margin-top: 6px; font-size: 0.82rem; color: var(--danger); }
 .actions { display: flex; flex-wrap: wrap; gap: 14px; align-items: center; }
@@ -168,7 +166,20 @@ h2 { font-size: clamp(1.6rem, 3.4vw, 2.2rem); margin-bottom: 10px; }
 .gauge circle { fill: none; stroke-width: 12; }
 .gauge-track { stroke: rgba(255, 255, 255, 0.1); }
 .gauge-fill { stroke: url(#gaugeGradient); stroke-linecap: round; stroke-dasharray: 540.35; stroke-dashoffset: 540.35; transition: stroke-dashoffset 1.6s cubic-bezier(0.2, 0.8, 0.2, 1); filter: drop-shadow(0 0 8px rgba(34, 211, 238, 0.5)); }
-.gauge-value { position: absolute; inset: 0; display: grid; place-items: center; font-family: var(--font-display); font-size: clamp(2.2rem, 8vw, 3.2rem); font-weight: 700; }
+.gauge-value { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; font-family: var(--font-display); font-size: clamp(2.2rem, 8vw, 3.2rem); font-weight: 700; }
+.gauge-value small { font: 500 0.85rem var(--font-body); color: var(--muted); letter-spacing: 0.04em; }
+
+/* Interpretation badge + scale legend */
+.verdict { display: inline-block; margin: 0 auto 22px; padding: 8px 22px; border-radius: 999px; font-family: var(--font-display); font-weight: 600; font-size: 1.1rem; border: 1px solid currentColor; background: rgba(255, 255, 255, 0.06); }
+.verdict[data-level="0"] { color: #fb7185; }
+.verdict[data-level="1"] { color: #fbbf24; }
+.verdict[data-level="2"] { color: #60a5fa; }
+.verdict[data-level="3"] { color: #22d3ee; }
+.verdict[data-level="4"] { color: #34d399; }
+.scale { list-style: none; display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin: 0 auto 26px; max-width: 620px; }
+.scale li { display: flex; flex-direction: column; align-items: center; min-width: 104px; padding: 9px 12px; border-radius: 14px; background: rgba(255, 255, 255, 0.04); border: 1px solid var(--glass-border); color: var(--muted); font-size: 0.82rem; opacity: 0.65; transition: all 0.3s; }
+.scale li strong { color: var(--text); font-size: 0.95rem; }
+.scale li.active { opacity: 1; border-color: var(--cyan); background: rgba(34, 211, 238, 0.12); color: var(--text); transform: translateY(-2px); }
 .result-note { max-width: 56ch; margin: 0 auto; color: var(--muted); font-size: 0.95rem; }
 
 /* ===== Footer ===== */

@@ -1,12 +1,22 @@
 /* ==========================================================
    Mental Health Score Prediction – frontend logic
-   Talks to FastAPI: POST http://127.0.0.1:8000/predict
+   Talks to FastAPI: POST "https://mindscore-0mm6.onrender.com"
    ========================================================== */
 "use strict";
 
 const API_URL = "https://mindscore-0mm6.onrender.com";
 const GAUGE_CIRCUMFERENCE = 2 * Math.PI * 86; // matches r="86" in index.html
-const GAUGE_MAX = 100; // display scale for the ring only
+const GAUGE_MAX = 10; // the model score is out of 10
+
+/* Interpretation bands. A score is rounded to the nearest whole number
+   first, so decimals such as 6.37 map into the 5–6 / 7–8 bands cleanly. */
+const SCORE_BANDS = [
+  { max: 2,  range: "1–2",  label: "Very low" },
+  { max: 4,  range: "3–4",  label: "Below average" },
+  { max: 6,  range: "5–6",  label: "Moderate" },
+  { max: 8,  range: "7–8",  label: "Good" },
+  { max: 10, range: "9–10", label: "Very good" }
+];
 
 /* Countries offered in the search list. "USA" and "UK" match the
    names the backend uses for its top countries. Any other value is
@@ -44,11 +54,18 @@ const errorBanner = $("errorBanner");
 const resultSection = $("resultSection");
 const scoreValue = $("scoreValue");
 const gaugeFill = $("gaugeFill");
+const verdict = $("verdict");
+const scaleLegend = $("scaleLegend");
 
 /* ---------- Setup ---------- */
 function init() {
   // Fill the country search list
   $("countryList").innerHTML = COUNTRIES.map((c) => `<option value="${c}"></option>`).join("");
+
+  // Build the interpretation legend
+  scaleLegend.innerHTML = SCORE_BANDS
+    .map((b, i) => `<li data-band="${i}"><strong>${b.range}</strong><span>${b.label}</span></li>`)
+    .join("");
 
   if (window.lucide) lucide.createIcons();
 
@@ -148,7 +165,7 @@ async function handleSubmit(event) {
   resultSection.hidden = true;
 
   try {
-    const response = await fetch(`${API_URL}/predict`, {
+    const response = await fetch(API_URL, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify(buildPayload())
@@ -213,7 +230,19 @@ function hideError() {
 }
 
 /* ---------- Result ---------- */
+function getBandIndex(score) {
+  const rounded = Math.round(score);
+  const index = SCORE_BANDS.findIndex((b) => rounded <= b.max);
+  return index === -1 ? SCORE_BANDS.length - 1 : index;
+}
+
 function showResult(score) {
+  // Interpretation badge and highlighted legend item
+  const bandIndex = getBandIndex(score);
+  verdict.textContent = SCORE_BANDS[bandIndex].label;
+  verdict.dataset.level = bandIndex;
+  scaleLegend.querySelectorAll("li").forEach((li, i) => li.classList.toggle("active", i === bandIndex));
+
   resultSection.hidden = false;
   // Restart the gauge so it animates from empty each time
   gaugeFill.style.transition = "none";
