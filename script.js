@@ -1,10 +1,10 @@
 /* ==========================================================
    Mental Health Score Prediction – frontend logic
-   Talks to FastAPI: POST "https://mindscore-0mm6.onrender.com"
+   Talks to FastAPI: POST http://127.0.0.1:8000/predict
    ========================================================== */
 "use strict";
 
-const API_URL = "https://mindscore-0mm6.onrender.com";
+const API_URL = "http://127.0.0.1:8000/predict";
 const GAUGE_CIRCUMFERENCE = 2 * Math.PI * 86; // matches r="86" in index.html
 const GAUGE_MAX = 10; // the model score is out of 10
 
@@ -165,7 +165,7 @@ async function handleSubmit(event) {
   resultSection.hidden = true;
 
   try {
-    const response = await fetch(API_URL, {
+    const response = await fetch(`${API_URL}/predict`, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify(buildPayload())
